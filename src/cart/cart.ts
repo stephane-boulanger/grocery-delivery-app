@@ -19,7 +19,9 @@ export type CartAction =
   | { type: "add"; productId: string; stock: number }
   | { type: "setQuantity"; productId: string; quantity: number; stock: number }
   | { type: "remove"; productId: string }
-  | { type: "clear" };
+  | { type: "clear" }
+  /** Drops products that left the catalogue and caps quantities to the current stock. */
+  | { type: "reconcile"; products: readonly Pick<Product, "id" | "stock">[] };
 
 export const emptyCart: CartState = { lines: [] };
 
@@ -45,6 +47,15 @@ function withQuantity(state: CartState, productId: string, quantity: number): Ca
   };
 }
 
+/** One line per product: duplicate lines (e.g. from an edited saved cart) are summed. */
+export function mergeLines(lines: readonly CartLine[]): CartLine[] {
+  const totals = new Map<string, number>();
+  for (const { productId, quantity } of lines) {
+    totals.set(productId, (totals.get(productId) ?? 0) + quantity);
+  }
+  return [...totals].map(([productId, quantity]) => ({ productId, quantity }));
+}
+
 export function quantityOf(state: CartState, productId: string): number {
   return state.lines.find((line) => line.productId === productId)?.quantity ?? 0;
 }
@@ -64,6 +75,22 @@ export function cartReducer(state: CartState, action: CartAction): CartState {
       return withQuantity(state, action.productId, 0);
     case "clear":
       return emptyCart;
+    case "reconcile": {
+      const stockById = new Map(action.products.map((product) => [product.id, product.stock]));
+      const lines = mergeLines(state.lines)
+        .map(({ productId, quantity }) => ({
+          productId,
+          quantity: clampQuantity(quantity, stockById.get(productId) ?? 0),
+        }))
+        .filter((line) => line.quantity > 0);
+      const unchanged =
+        lines.length === state.lines.length &&
+        lines.every((line, index) => {
+          const previous = state.lines[index];
+          return previous?.productId === line.productId && previous.quantity === line.quantity;
+        });
+      return unchanged ? state : { lines };
+    }
   }
 }
 
@@ -90,7 +117,7 @@ export interface CartSummary {
 export function summarizeCart(state: CartState, products: readonly Product[]): CartSummary {
   const byId = new Map(products.map((product) => [product.id, product]));
   const lines: SummaryLine[] = [];
-  for (const line of state.lines) {
+  for (const line of mergeLines(state.lines)) {
     const product = byId.get(line.productId);
     const quantity = product ? Math.min(line.quantity, maxQuantity(product.stock)) : 0;
     if (product && quantity > 0) {

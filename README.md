@@ -20,7 +20,8 @@ products are invented; the app calls no external service, needs no API key and c
 - Product page with stock information; out-of-stock products cannot be added.
 - Cart with − / + steppers capped by stock and by 10 per product, line totals, delivery fee (€2.99, free from €30)
   and a €10 minimum order; the cart is kept in `localStorage` and survives a reload.
-- Loading, empty, error (with *Try again*) and not-found states; unknown routes show a 404 page.
+- Loading, empty, error (with *Try again*, which reloads the page and the category list together) and not-found
+  states; unknown routes show a 404 page. The search is capped at 80 characters, including when it comes from the URL.
 
 ## Quick start
 
@@ -47,7 +48,9 @@ public/catalog.json ──fetch──▶ src/api/catalog.ts ──▶ pages (Pro
   JSON (`parseCatalog`), filters with a pure function (`filterProducts`), loads the catalogue once and forgets a
   failed load so *Try again* really retries.
 - **Cart logic** (`src/cart/cart.ts`) is a pure reducer; totals are computed in integer cents to avoid floating-point
-  errors. The saved cart is read defensively: a corrupt value or another schema version gives an empty cart.
+  errors. The saved cart is read defensively: a corrupt value or another schema version gives an empty cart,
+  duplicate lines are merged, and once the catalogue is loaded the cart drops removed products and is capped to the
+  current stock, so the header count and the cart page always agree.
 
 ## Tests
 
@@ -60,4 +63,7 @@ React 19, React Router 7, TypeScript (strict), Vite 8, Vitest. No other runtime 
 
 ## The 2022 starting point
 
-![Shop screen, as left in 2022](docs/screenshot-2022-shop.png)
+![Shop screen with the 2022 layout](docs/screenshot-2022-shop.png)
+
+The shop screen as the 2022 commits left it, captured after the first 2026 step had replaced the brand assets and
+translated the text; layout and features are unchanged.

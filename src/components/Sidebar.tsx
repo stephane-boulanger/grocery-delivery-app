@@ -1,14 +1,15 @@
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { catalogApi } from "../api/catalog";
 import { useAsync } from "../hooks/useAsync";
+import { readQuery } from "../lib/search";
 
-export function Sidebar() {
+export function Sidebar({ attempt }: { attempt: number }) {
   const [params] = useSearchParams();
-  const [categories] = useAsync(() => catalogApi.listCategories(), "categories");
+  const [categories] = useAsync(() => catalogApi.listCategories(), `categories#${attempt}`);
   const { pathname } = useLocation();
   const onList = pathname === "/products";
   const active = params.get("category");
-  const query = params.get("q");
+  const query = readQuery(params);
   const href = (categoryId?: string) => {
     const next = new URLSearchParams();
     if (categoryId) next.set("category", categoryId);

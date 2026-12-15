@@ -1,5 +1,5 @@
 import type { CartLine, CartState } from "./cart";
-import { emptyCart } from "./cart";
+import { emptyCart, mergeLines } from "./cart";
 
 export const CART_STORAGE_KEY = "corner-basket:cart";
 const SCHEMA_VERSION = 1;
@@ -29,7 +29,7 @@ export function loadCart(storage: Pick<Storage, "getItem">): CartState {
     if (typeof parsed !== "object" || parsed === null) return emptyCart;
     const { version, lines } = parsed as Record<string, unknown>;
     if (version !== SCHEMA_VERSION || !Array.isArray(lines)) return emptyCart;
-    return { lines: lines.filter(isCartLine) };
+    return { lines: mergeLines(lines.filter(isCartLine)) };
   } catch {
     return emptyCart;
   }
