@@ -1,20 +1,19 @@
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useCart } from "../cart/CartContext";
+import { readQuery, SEARCH_MAX_LENGTH } from "../lib/search";
 import { Logo } from "./Logo";
-
-export const SEARCH_MAX_LENGTH = 80;
 
 export function Header() {
   const { cart } = useCart();
   const [params] = useSearchParams();
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const query = pathname === "/products" ? params.get("q") ?? "" : "";
+  const query = pathname === "/products" ? readQuery(params) : "";
   const itemCount = cart.lines.reduce((sum, line) => sum + line.quantity, 0);
 
   function updateQuery(value: string) {
     const next = new URLSearchParams(pathname === "/products" ? params : undefined);
-    if (value) next.set("q", value);
+    if (value) next.set("q", value.slice(0, SEARCH_MAX_LENGTH));
     else next.delete("q");
     const search = next.toString();
     navigate({ pathname: "/products", search: search ? `?${search}` : "" }, { replace: pathname === "/products" });

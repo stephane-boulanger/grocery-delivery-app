@@ -5,6 +5,7 @@ import {
   MAX_QUANTITY_PER_ITEM,
   cartReducer,
   emptyCart,
+  mergeLines,
   quantityOf,
   summarizeCart,
 } from "./cart";
@@ -67,6 +68,49 @@ describe("cartReducer", () => {
   });
 });
 
+describe("duplicate lines and reconciliation", () => {
+  it("merges duplicate lines by summing them", () => {
+    expect(
+      mergeLines([
+        { productId: "cheese", quantity: 3 },
+        { productId: "rice", quantity: 1 },
+        { productId: "cheese", quantity: 3 },
+      ])
+    ).toEqual([
+      { productId: "cheese", quantity: 6 },
+      { productId: "rice", quantity: 1 },
+    ]);
+  });
+
+  it("reconcile drops removed products, merges duplicates and caps to stock and to 10", () => {
+    const state = {
+      lines: [
+        { productId: "cheese", quantity: 3 },
+        { productId: "cheese", quantity: 3 },
+        { productId: "gone", quantity: 1 },
+        { productId: "milk", quantity: 7 },
+        { productId: "milk", quantity: 7 },
+      ],
+    };
+    const next = cartReducer(state, {
+      type: "reconcile",
+      products: [
+        { id: "cheese", stock: 3 },
+        { id: "milk", stock: 50 },
+      ],
+    });
+    expect(next.lines).toEqual([
+      { productId: "cheese", quantity: 3 },
+      { productId: "milk", quantity: MAX_QUANTITY_PER_ITEM },
+    ]);
+  });
+
+  it("reconcile keeps the same state object when nothing changes", () => {
+    const state = { lines: [{ productId: "rice", quantity: 2 }] };
+    expect(cartReducer(state, { type: "reconcile", products: [{ id: "rice", stock: 5 }] })).toBe(state);
+  });
+});
+
 describe("summarizeCart", () => {
   const products = [product("oil", 749), product("pasta", 139), product("cheese", 389, 2)];
 
@@ -98,6 +142,21 @@ describe("summarizeCart", () => {
       products
     );
     expect(freeAtThreshold).toMatchObject({ subtotalCents: 3135, deliveryFeeCents: 0, missingForFreeDeliveryCents: 0 });
+  });
+
+  it("caps the total of duplicate lines, not each line", () => {
+    const summary = summarizeCart(
+      { lines: [{ productId: "cheese", quantity: 2 }, { productId: "cheese", quantity: 2 }] },
+      products
+    );
+    expect(summary.lines).toHaveLength(1);
+    expect(summary.itemCount).toBe(2);
+    expect(summary.subtotalCents).toBe(778);
+    const tenMax = summarizeCart(
+      { lines: [{ productId: "pasta", quantity: 6 }, { productId: "pasta", quantity: 6 }] },
+      products
+    );
+    expect(tenMax.itemCount).toBe(MAX_QUANTITY_PER_ITEM);
   });
 
   it("skips unknown products and caps a saved quantity to the current stock", () => {
@@ -140,6 +199,14 @@ describe("cart storage", () => {
       lines: [{ productId: "rice", quantity: 1 }, { productId: "oil", quantity: 0 }, { quantity: 2 }, null],
     });
     expect(loadCart(memory(saved))).toEqual({ lines: [{ productId: "rice", quantity: 1 }] });
+  });
+
+  it("merges duplicate saved lines into one", () => {
+    const saved = JSON.stringify({
+      version: 1,
+      lines: [{ productId: "aged-cheddar", quantity: 3 }, { productId: "aged-cheddar", quantity: 3 }],
+    });
+    expect(loadCart(memory(saved))).toEqual({ lines: [{ productId: "aged-cheddar", quantity: 6 }] });
   });
 
   it("keeps working when storage refuses to write", () => {
