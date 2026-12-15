@@ -59,8 +59,8 @@ public/catalog.json ──fetch──▶ src/api/catalog.ts ──▶ pages (Pro
   totals and the saved-cart schema (`src/**/*.test.ts`).
 - **End-to-end tests** (Playwright, `npm run test:e2e`, desktop and mobile viewports): landing page to shop, category
   filter and accent-insensitive search, capped long search, full order with stock cap and minimum order, cart kept
-  after a reload, out-of-stock product, network error then retry, unknown product and page, keyboard-only add to cart
-  (`e2e/shop.spec.ts`). Run `npx playwright install chromium` once before the first run.
+  after a reload, edited or outdated saved cart, out-of-stock product, network error then retry (page and categories),
+  search capped from the URL, unknown product and page, keyboard-only add to cart (`e2e/shop.spec.ts`). Run `npx playwright install chromium` once before the first run.
 - **Continuous integration** (GitHub Actions, `.github/workflows/ci.yml`): lint, type check, unit tests, build and
   `npm audit` on Node 22 and 24, then the end-to-end tests.
 
