@@ -1,38 +1,42 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useEffectEvent, useState } from "react";
 
 export type AsyncState<T> =
   | { status: "loading" }
   | { status: "error"; error: Error }
   | { status: "success"; data: T };
 
+type Settled<T> = Exclude<AsyncState<T>, { status: "loading" }>;
+
 /**
  * Runs `load` on mount and whenever `key` changes; `retry` runs it again.
- * A response that arrives after the key changed is ignored.
+ * Each result is tagged with the request that produced it, so a stale
+ * response is ignored and the state reads "loading" until the current one settles.
  */
 export function useAsync<T>(load: () => Promise<T>, key: string) {
-  const [state, setState] = useState<AsyncState<T>>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
-  const loadRef = useRef(load);
-  loadRef.current = load;
+  const [result, setResult] = useState<{ tag: string; state: Settled<T> } | null>(null);
+  const tag = `${key}#${attempt}`;
+  const runLoad = useEffectEvent(load);
 
   useEffect(() => {
     let active = true;
-    setState({ status: "loading" });
-    loadRef.current().then(
+    runLoad().then(
       (data) => {
-        if (active) setState({ status: "success", data });
+        if (active) setResult({ tag, state: { status: "success", data } });
       },
       (error: unknown) => {
         if (active) {
-          setState({ status: "error", error: error instanceof Error ? error : new Error(String(error)) });
+          const reason = error instanceof Error ? error : new Error(String(error));
+          setResult({ tag, state: { status: "error", error: reason } });
         }
       }
     );
     return () => {
       active = false;
     };
-  }, [key, attempt]);
+  }, [tag]);
 
   const retry = useCallback(() => setAttempt((count) => count + 1), []);
+  const state: AsyncState<T> = result?.tag === tag ? result.state : { status: "loading" };
   return [state, retry] as const;
 }

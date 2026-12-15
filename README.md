@@ -25,12 +25,13 @@ products are invented; the app calls no external service, needs no API key and c
 
 ## Quick start
 
-Requires Node.js `^22.12.0 || ^24.0.0 || >=26.0.0`.
+Requires Node.js `^22.13.0 || ^24.0.0 || >=26.0.0`.
 
 ```bash
 npm install
 npm start          # dev server on http://localhost:5173
 npm test           # unit tests (Vitest)
+npm run lint       # ESLint
 npm run build      # type check, then production build in dist/
 ```
 
@@ -54,12 +55,18 @@ public/catalog.json ──fetch──▶ src/api/catalog.ts ──▶ pages (Pro
 
 ## Tests
 
-Unit tests cover catalogue validation, filtering, loading and retry, the cart reducer, the totals and the saved-cart
-schema (`src/**/*.test.ts`).
+- **Unit tests** (Vitest, `npm test`): catalogue validation, filtering, loading and retry, the cart reducer, the
+  totals and the saved-cart schema (`src/**/*.test.ts`).
+- **End-to-end tests** (Playwright, `npm run test:e2e`, desktop and mobile viewports): landing page to shop, category
+  filter and accent-insensitive search, capped long search, full order with stock cap and minimum order, cart kept
+  after a reload, edited or outdated saved cart, out-of-stock product, network error then retry (page and categories),
+  search capped from the URL, unknown product and page, keyboard-only add to cart (`e2e/shop.spec.ts`). Run `npx playwright install chromium` once before the first run.
+- **Continuous integration** (GitHub Actions, `.github/workflows/ci.yml`): lint, type check, unit tests, build and
+  `npm audit` on Node 22.13.0 (lowest supported version) and 24, in parallel with the end-to-end tests.
 
 ## Stack
 
-React 19, React Router 7, TypeScript (strict), Vite 8, Vitest. No other runtime dependency.
+React 19, React Router 7, TypeScript (strict), Vite 8; Vitest, Playwright, ESLint. No other runtime dependency.
 
 ## The 2022 starting point
 
