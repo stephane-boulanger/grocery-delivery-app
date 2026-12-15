@@ -52,8 +52,8 @@ public/catalog.json ──fetch──▶ src/api/catalog.ts ──▶ pages (Pro
   failed load so *Try again* really retries.
 - **Cart logic** (`src/cart/cart.ts`) is a pure reducer; totals are computed in integer cents to avoid floating-point
   errors. The saved cart is read defensively: a corrupt value or another schema version gives an empty cart,
-  duplicate lines are merged, and once the catalogue is loaded the cart drops removed products and is capped to the
-  current stock, so the header count and the cart page always agree.
+  duplicate lines are merged, and as soon as the catalogue loads (on any page, also after a failed attempt) the cart
+  drops removed products and is capped to the current stock, so every count and quantity stepper agrees with it.
 
 ## Tests
 
