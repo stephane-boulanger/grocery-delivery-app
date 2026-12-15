@@ -18,8 +18,8 @@ test("filters by category and searches without accents", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Bakery", level: 1 })).toBeVisible();
   await expect(productCount(page)).toHaveCount(4);
 
-  await page.getByRole("searchbox", { name: "Search products" }).fill("CROISSANT");
-  await expect(page).toHaveURL(/category=bakery&q=CROISSANT/);
+  await page.getByRole("searchbox", { name: "Search products" }).fill("CRÓISSANT");
+  await expect(page).toHaveURL(/category=bakery&q=CR%C3%93ISSANT/);
   await expect(productCount(page)).toHaveCount(1);
 
   await page.getByRole("searchbox", { name: "Search products" }).fill("zzz");
