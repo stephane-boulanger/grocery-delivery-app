@@ -1,70 +1,36 @@
-# Getting Started with Create React App
+# Corner Basket — grocery delivery demo
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A small React app for a made-up grocery delivery service: a landing page and the first screen of a shop
+(header with search, delivery sidebar).
 
-## Available Scripts
+**What this project is.** A training exercise from a web development bootcamp (August–September 2022), inspired by
+quick-commerce grocery apps. The 2022 commits are kept as they are. In 2026 it was picked up again to be finished:
+this first step (December 2026) moved it from Create React App to Vite, fixed the build and replaced every brand
+asset with original shapes and text. The shop itself (catalogue, search, cart) is not built yet.
+All neighbourhoods and products are invented; the app calls no external service and needs no API key.
 
-In the project directory, you can run:
+![Landing page](docs/screenshot-home.png)
 
-### `npm start`
+![Shop screen, as left in 2022](docs/screenshot-products.png)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Quick start
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Requires Node.js `^20.19.0 || >=22.12.0`.
 
-### `npm test`
+```bash
+npm install
+npm start          # dev server on http://localhost:5173
+npm run build      # production build in dist/
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Stack
 
-### `npm run build`
+React 19, React Router 7, Vite 8. No other runtime dependency.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Status
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+| Done | Not done yet |
+|---|---|
+| Landing page, shop header and sidebar (2022 layout) | Product catalogue and categories |
+| Vite build, `npm audit` clean | Search, cart, checkout summary |
+| Original logo and illustration (inline SVG) | Tests, CI, online demo |
