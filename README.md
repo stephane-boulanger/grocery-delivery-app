@@ -27,7 +27,7 @@ products are invented; the app calls no external service, needs no API key and c
 
 ## Quick start
 
-Requires Node.js `^22.12.0 || ^24.0.0 || >=26.0.0`.
+Requires Node.js `^22.13.0 || ^24.0.0 || >=26.0.0`.
 
 ```bash
 npm install
@@ -52,8 +52,8 @@ public/catalog.json ──fetch──▶ src/api/catalog.ts ──▶ pages (Pro
   failed load so *Try again* really retries.
 - **Cart logic** (`src/cart/cart.ts`) is a pure reducer; totals are computed in integer cents to avoid floating-point
   errors. The saved cart is read defensively: a corrupt value or another schema version gives an empty cart,
-  duplicate lines are merged, and once the catalogue is loaded the cart drops removed products and is capped to the
-  current stock, so the header count and the cart page always agree.
+  duplicate lines are merged, and as soon as the catalogue loads (on any page, also after a failed attempt) the cart
+  drops removed products and is capped to the current stock, so every count and quantity stepper agrees with it.
 
 ## Tests
 
@@ -64,7 +64,7 @@ public/catalog.json ──fetch──▶ src/api/catalog.ts ──▶ pages (Pro
   after a reload, edited or outdated saved cart, out-of-stock product, network error then retry (page and categories),
   search capped from the URL, unknown product and page, keyboard-only add to cart (`e2e/shop.spec.ts`). Run `npx playwright install chromium` once before the first run.
 - **Continuous integration** (GitHub Actions, `.github/workflows/ci.yml`): lint, type check, unit tests, build and
-  `npm audit` on Node 22 and 24, then the end-to-end tests.
+  `npm audit` on Node 22.13.0 (lowest supported version) and 24, in parallel with the end-to-end tests.
 
 ## Deployment
 
