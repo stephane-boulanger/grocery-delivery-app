@@ -17,20 +17,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
     saveCart(window.localStorage, cart);
   }, [cart]);
 
-  // Once the catalogue is known, drop products that left it and re-cap quantities,
-  // so the header count and the cart page always agree.
-  useEffect(() => {
-    let active = true;
-    catalogApi.listProducts().then(
-      (products) => {
-        if (active) dispatch({ type: "reconcile", products });
-      },
-      () => undefined // The pages show the loading error; the cart is reconciled on the next successful load.
-    );
-    return () => {
-      active = false;
-    };
-  }, []);
+  // As soon as the catalogue loads, from any page and even after a failure, drop products
+  // that left it and re-cap quantities, so every count and stepper agrees with the stock.
+  useEffect(() => catalogApi.onLoaded((products) => dispatch({ type: "reconcile", products })), []);
 
   return <CartContext.Provider value={{ cart, dispatch }}>{children}</CartContext.Provider>;
 }

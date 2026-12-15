@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { catalogApi } from "../api/catalog";
 import { MINIMUM_ORDER_CENTS, summarizeCart, type CartSummary } from "../cart/cart";
@@ -28,12 +28,7 @@ export function CartPage() {
   const [placed, setPlaced] = useState<CartSummary | null>(null);
   const { attempt, retry } = useCatalogReload();
   const [state] = useAsync(() => catalogApi.listProducts(), `all-products#${attempt}`);
-  const loadedProducts = state.status === "success" ? state.data : null;
 
-  // Keep the saved cart in line with the catalogue (removed products, lower stock).
-  useEffect(() => {
-    if (loadedProducts) dispatch({ type: "reconcile", products: loadedProducts });
-  }, [loadedProducts, dispatch]);
 
   if (placed) {
     return (
