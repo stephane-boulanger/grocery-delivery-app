@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useReducer, type ReactNode } from "react";
+import { catalogApi } from "../api/catalog";
 import { cartReducer, type CartAction, type CartState } from "./cart";
 import { loadCart, saveCart } from "./storage";
 
@@ -15,6 +16,21 @@ export function CartProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     saveCart(window.localStorage, cart);
   }, [cart]);
+
+  // Once the catalogue is known, drop products that left it and re-cap quantities,
+  // so the header count and the cart page always agree.
+  useEffect(() => {
+    let active = true;
+    catalogApi.listProducts().then(
+      (products) => {
+        if (active) dispatch({ type: "reconcile", products });
+      },
+      () => undefined // The pages show the loading error; the cart is reconciled on the next successful load.
+    );
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return <CartContext.Provider value={{ cart, dispatch }}>{children}</CartContext.Provider>;
 }

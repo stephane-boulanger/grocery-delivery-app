@@ -111,3 +111,55 @@ test("the main flow works with the keyboard only", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(page.getByRole("link", { name: "Cart, 1 item" })).toBeVisible();
 });
+
+test("an edited saved cart cannot exceed the stock", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() =>
+    localStorage.setItem(
+      "corner-basket:cart",
+      JSON.stringify({
+        version: 1,
+        lines: [
+          { productId: "aged-cheddar", quantity: 3 },
+          { productId: "aged-cheddar", quantity: 3 },
+        ],
+      })
+    )
+  );
+  await page.goto("/cart");
+  await expect(page.locator(".cart-line")).toHaveCount(1);
+  await expect(page.getByRole("link", { name: "Cart, 3 items" })).toBeVisible();
+  await expect(page.locator(".totals")).toContainText("€14.66");
+});
+
+test("a product removed from the catalogue leaves the cart and the header count", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() =>
+    localStorage.setItem("corner-basket:cart", JSON.stringify({ version: 1, lines: [{ productId: "sourdough-loaf", quantity: 1 }] }))
+  );
+  await page.route("**/catalog.json", async (route) => {
+    const response = await route.fetch();
+    const catalog = (await response.json()) as { products: { id: string }[] };
+    catalog.products = catalog.products.filter((product) => product.id !== "sourdough-loaf");
+    await route.fulfill({ json: catalog });
+  });
+  await page.goto("/cart");
+  await expect(page.getByText("Your cart is empty.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Cart, 0 items" })).toBeVisible();
+});
+
+test("coming back online, Try again also restores the categories", async ({ page, context }) => {
+  await page.goto("/");
+  await context.setOffline(true);
+  await page.getByRole("link", { name: "Shop now" }).click();
+  await expect(page.getByRole("alert")).toBeVisible();
+  await context.setOffline(false);
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(productCount(page)).toHaveCount(24);
+  await expect(page.getByRole("navigation", { name: "Categories" }).getByRole("link")).toHaveCount(7);
+});
+
+test("a search pasted in the URL is capped", async ({ page }) => {
+  await page.goto(`/products?q=${"a".repeat(250)}`);
+  await expect(page.getByRole("searchbox", { name: "Search products" })).toHaveValue("a".repeat(80));
+});

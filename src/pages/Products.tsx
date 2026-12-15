@@ -2,13 +2,16 @@ import { Link, useSearchParams } from "react-router-dom";
 import { catalogApi } from "../api/catalog";
 import { ProductCard } from "../components/ProductCard";
 import { LoadingMessage, StatusMessage } from "../components/StatusMessage";
+import { useCatalogReload } from "../components/ShopLayout";
 import { useAsync } from "../hooks/useAsync";
+import { readQuery } from "../lib/search";
 
 export function Products() {
   const [params] = useSearchParams();
   const categoryId = params.get("category") ?? undefined;
-  const query = params.get("q") ?? "";
-  const [state, retry] = useAsync(
+  const query = readQuery(params);
+  const { attempt, retry } = useCatalogReload();
+  const [state] = useAsync(
     async () => {
       const [products, categories] = await Promise.all([
         catalogApi.listProducts({ categoryId, query }),
@@ -16,7 +19,7 @@ export function Products() {
       ]);
       return { products, category: categories.find((category) => category.id === categoryId) };
     },
-    `${categoryId ?? ""}|${query}`
+    `${categoryId ?? ""}|${query}#${attempt}`
   );
 
   if (state.status === "loading") return <LoadingMessage label="Loading products…" />;

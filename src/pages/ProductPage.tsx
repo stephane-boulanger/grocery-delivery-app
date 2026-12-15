@@ -3,16 +3,18 @@ import { catalogApi } from "../api/catalog";
 import { ProductImage } from "../components/ProductImage";
 import { QuantityControl } from "../components/QuantityControl";
 import { LoadingMessage, StatusMessage } from "../components/StatusMessage";
+import { useCatalogReload } from "../components/ShopLayout";
 import { useAsync } from "../hooks/useAsync";
 import { formatPrice } from "../lib/money";
 
 export function ProductPage() {
   const { productId = "" } = useParams();
-  const [state, retry] = useAsync(async () => {
+  const { attempt, retry } = useCatalogReload();
+  const [state] = useAsync(async () => {
     const product = await catalogApi.getProduct(productId);
     const categories = await catalogApi.listCategories();
     return { product, category: categories.find((category) => category.id === product?.categoryId) };
-  }, productId);
+  }, `${productId}#${attempt}`);
 
   if (state.status === "loading") return <LoadingMessage label="Loading product…" />;
   if (state.status === "error") {
