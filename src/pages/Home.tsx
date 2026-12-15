@@ -1,9 +1,8 @@
 import { Link } from "react-router-dom";
-import Logo from "../brand/Logo";
-import BasketIllustration from "../brand/BasketIllustration";
-import "./app.css";
+import { BasketIllustration } from "../components/BasketIllustration";
+import { Logo } from "../components/Logo";
 
-function App() {
+export function Home() {
   return (
     <main className="home">
       <div className="home-top-section">
@@ -36,4 +35,3 @@ function App() {
     </main>
   );
 }
-export default App;

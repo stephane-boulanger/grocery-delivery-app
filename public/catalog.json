@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "fruit-veg",
+      "name": "Fruit & veg"
+    },
+    {
+      "id": "bakery",
+      "name": "Bakery"
+    },
+    {
+      "id": "dairy",
+      "name": "Dairy & eggs"
+    },
+    {
+      "id": "pantry",
+      "name": "Pantry"
+    },
+    {
+      "id": "drinks",
+      "name": "Drinks"
+    },
+    {
+      "id": "household",
+      "name": "Household"
+    }
+  ],
+  "products": [
+    {
+      "id": "crunchy-apples",
+      "name": "Crunchy apples",
+      "categoryId": "fruit-veg",
+      "unit": "1 kg",
+      "priceCents": 289,
+      "stock": 40,
+      "description": "Sweet and crisp, great for snacking."
+    },
+    {
+      "id": "ripe-bananas",
+      "name": "Ripe bananas",
+      "categoryId": "fruit-veg",
+      "unit": "5 pieces",
+      "priceCents": 179,
+      "stock": 60,
+      "description": "Ready to eat this week."
+    },
+    {
+      "id": "cherry-tomatoes",
+      "name": "Cherry tomatoes",
+      "categoryId": "fruit-veg",
+      "unit": "250 g",
+      "priceCents": 199,
+      "stock": 25,
+      "description": "Small, sweet tomatoes for salads."
+    },
+    {
+      "id": "baby-spinach",
+      "name": "Baby spinach",
+      "categoryId": "fruit-veg",
+      "unit": "200 g",
+      "priceCents": 219,
+      "stock": 0,
+      "description": "Washed and ready to cook or eat raw."
+    },
+    {
+      "id": "sourdough-loaf",
+      "name": "Sourdough loaf",
+      "categoryId": "bakery",
+      "unit": "800 g",
+      "priceCents": 420,
+      "stock": 12,
+      "description": "Slow-fermented bread with a thick crust."
+    },
+    {
+      "id": "butter-croissants",
+      "name": "Butter croissants",
+      "categoryId": "bakery",
+      "unit": "4 pieces",
+      "priceCents": 349,
+      "stock": 18,
+      "description": "Flaky pastries baked this morning."
+    },
+    {
+      "id": "seeded-rye-bread",
+      "name": "Seeded rye bread",
+      "categoryId": "bakery",
+      "unit": "500 g",
+      "priceCents": 310,
+      "stock": 9,
+      "description": "Dense rye loaf with sunflower seeds."
+    },
+    {
+      "id": "cinnamon-rolls",
+      "name": "Cinnamon rolls",
+      "categoryId": "bakery",
+      "unit": "2 pieces",
+      "priceCents": 299,
+      "stock": 6,
+      "description": "Soft rolls with a sugar glaze."
+    },
+    {
+      "id": "free-range-eggs",
+      "name": "Free-range eggs",
+      "categoryId": "dairy",
+      "unit": "6 pieces",
+      "priceCents": 265,
+      "stock": 30,
+      "description": "Medium eggs from free-range hens."
+    },
+    {
+      "id": "whole-milk",
+      "name": "Whole milk",
+      "categoryId": "dairy",
+      "unit": "1 l",
+      "priceCents": 129,
+      "stock": 45,
+      "description": "Fresh pasteurised whole milk."
+    },
+    {
+      "id": "greek-style-yogurt",
+      "name": "Greek-style yogurt",
+      "categoryId": "dairy",
+      "unit": "500 g",
+      "priceCents": 239,
+      "stock": 20,
+      "description": "Thick and creamy plain yogurt."
+    },
+    {
+      "id": "aged-cheddar",
+      "name": "Aged cheddar",
+      "categoryId": "dairy",
+      "unit": "200 g",
+      "priceCents": 389,
+      "stock": 3,
+      "description": "Strong cheese matured for 12 months."
+    },
+    {
+      "id": "spaghetti",
+      "name": "Spaghetti",
+      "categoryId": "pantry",
+      "unit": "500 g",
+      "priceCents": 139,
+      "stock": 50,
+      "description": "Durum wheat pasta, cooks in 9 minutes."
+    },
+    {
+      "id": "basmati-rice",
+      "name": "Basmati rice",
+      "categoryId": "pantry",
+      "unit": "1 kg",
+      "priceCents": 329,
+      "stock": 35,
+      "description": "Long-grain rice with a light aroma."
+    },
+    {
+      "id": "chopped-tomatoes",
+      "name": "Chopped tomatoes",
+      "categoryId": "pantry",
+      "unit": "400 g",
+      "priceCents": 95,
+      "stock": 70,
+      "description": "Tinned tomatoes for sauces and soups."
+    },
+    {
+      "id": "extra-virgin-olive-oil",
+      "name": "Extra virgin olive oil",
+      "categoryId": "pantry",
+      "unit": "500 ml",
+      "priceCents": 749,
+      "stock": 15,
+      "description": "Cold-pressed oil for dressings and cooking."
+    },
+    {
+      "id": "sparkling-water",
+      "name": "Sparkling water",
+      "categoryId": "drinks",
+      "unit": "6 x 1.5 l",
+      "priceCents": 399,
+      "stock": 22,
+      "description": "Lightly sparkling mineral water."
+    },
+    {
+      "id": "orange-juice",
+      "name": "Orange juice",
+      "categoryId": "drinks",
+      "unit": "1 l",
+      "priceCents": 289,
+      "stock": 16,
+      "description": "Not from concentrate, no added sugar."
+    },
+    {
+      "id": "ground-coffee",
+      "name": "Ground coffee",
+      "categoryId": "drinks",
+      "unit": "250 g",
+      "priceCents": 499,
+      "stock": 0,
+      "description": "Medium roast, for filter or cafetière."
+    },
+    {
+      "id": "green-tea",
+      "name": "Green tea",
+      "categoryId": "drinks",
+      "unit": "20 bags",
+      "priceCents": 219,
+      "stock": 28,
+      "description": "Mild green tea with a fresh taste."
+    },
+    {
+      "id": "washing-up-liquid",
+      "name": "Washing-up liquid",
+      "categoryId": "household",
+      "unit": "500 ml",
+      "priceCents": 189,
+      "stock": 40,
+      "description": "Cuts through grease, lemon scent."
+    },
+    {
+      "id": "kitchen-roll",
+      "name": "Kitchen roll",
+      "categoryId": "household",
+      "unit": "2 rolls",
+      "priceCents": 249,
+      "stock": 33,
+      "description": "Strong, absorbent paper towels."
+    },
+    {
+      "id": "laundry-capsules",
+      "name": "Laundry capsules",
+      "categoryId": "household",
+      "unit": "20 pieces",
+      "priceCents": 899,
+      "stock": 10,
+      "description": "Concentrated capsules for all colours."
+    },
+    {
+      "id": "bin-bags",
+      "name": "Bin bags",
+      "categoryId": "household",
+      "unit": "20 bags",
+      "priceCents": 259,
+      "stock": 24,
+      "description": "30 litre bags with tie handles."
+    }
+  ]
+}

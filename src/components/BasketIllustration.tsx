@@ -1,4 +1,4 @@
-function BasketIllustration() {
+export function BasketIllustration() {
   return (
     <svg
       className="basket-illustration"
@@ -15,4 +15,3 @@ function BasketIllustration() {
   );
 }
 
-export default BasketIllustration;
