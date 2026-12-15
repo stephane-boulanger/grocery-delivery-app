@@ -9,6 +9,8 @@ static frame of a shop screen. In December 2026 it was picked up again and finis
 every brand asset replaced with original shapes and text, and the whole shopping flow written. All neighbourhoods and
 products are invented; the app calls no external service, needs no API key and charges nothing.
 
+**Live demo:** https://stephane-boulanger.github.io/grocery-delivery-app/
+
 ![Shop: category filter and quantity stepper](docs/screenshot-shop.png)
 
 ![Cart with totals, delivery fee and minimum order](docs/screenshot-cart.png)
@@ -60,6 +62,12 @@ public/catalog.json ──fetch──▶ src/api/catalog.ts ──▶ pages (Pro
   (`e2e/shop.spec.ts`). Run `npx playwright install chromium` once before the first run.
 - **Continuous integration** (GitHub Actions, `.github/workflows/ci.yml`): lint, type check, unit tests, build and
   `npm audit` on Node 22 and 24, then the end-to-end tests.
+
+## Deployment
+
+`.github/workflows/pages.yml` builds the site with `BASE_PATH=/<repository>/` and publishes it to GitHub Pages on
+every push to `main`. GitHub Pages has no rewrite rules, so the build copies `index.html` to `404.html`: a deep link
+such as `/products/sourdough-loaf` is served by that page (with an HTTP 404 status) and the router takes over.
 
 ## Stack
 
