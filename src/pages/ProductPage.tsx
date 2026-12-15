@@ -46,7 +46,7 @@ export function ProductPage() {
         )}
       </nav>
       <div className="product-detail-body">
-        <ProductImage name={product.name} categoryId={product.categoryId} size={240} />
+        <ProductImage productId={product.id} name={product.name} categoryId={product.categoryId} size={240} eager />
         <div>
           <h1>{product.name}</h1>
           <p className="product-price">{formatPrice(product.priceCents)}</p>

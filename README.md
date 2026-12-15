@@ -6,10 +6,12 @@ open a product, fill a cart with stock-aware quantities and place a demo order.
 **What this project is.** A training exercise from a web development bootcamp (August–September 2022), inspired by
 quick-commerce grocery apps. The 2022 commits are kept as they are; at that point the app had a landing page and the
 static frame of a shop screen. In December 2026 it was picked up again and finished: migration to Vite and TypeScript,
-every brand asset replaced with original shapes and text, and the whole shopping flow written. All neighbourhoods and
+every brand asset replaced with new images and text, and the whole shopping flow written. All neighbourhoods and
 products are invented; the app calls no external service, needs no API key and charges nothing.
 
 **Live demo:** https://stephane-boulanger.github.io/grocery-delivery-app/
+
+![Landing page](docs/screenshot-home.png)
 
 ![Shop: category filter and quantity stepper](docs/screenshot-shop.png)
 
@@ -110,7 +112,8 @@ replaced the brand assets and translated the text; layout and features are uncha
   loader as a parameter, which is what makes it testable without network.
 - **No state library.** Server-like data goes through a small `useAsync` hook (loading, error, retry; a stale
   response is ignored); the cart is a `useReducer` with a pure reducer shared through one context. Everything else
-  is local component state: the retry counter in `ShopLayout` and the order confirmation in `CartPage`.
+  is local component state, for example the retry counter in `ShopLayout`, the order confirmation in `CartPage` and
+  the load-failure flag in `ProductImage`.
 - **Money in integer cents.** Prices are stored and summed as integers and formatted only for display, so totals
   never drift (`0.1 + 0.2` problems cannot happen).
 - **Rules live in the reducer, not in the buttons.** The stock and per-item caps are enforced by `cartReducer`, so
@@ -119,10 +122,11 @@ replaced the brand assets and translated the text; layout and features are uncha
   all work, and the list needs no extra state.
 - **Defensive persistence.** The saved cart has a schema version; anything unreadable is dropped instead of
   crashing the app, and quantities are re-capped against the current stock when totals are computed.
-- **Generated product tiles.** Initials on a category colour instead of photos: no third-party images, no licence
-  question, nothing to download.
-- **Tooling choices.** TypeScript 6.0 rather than 7 because `typescript-eslint` does not support 7 yet; Node 22 or
-  later because Vitest 5 requires it.
+- **Images shipped with the app.** Product pictures live in `public/images/` as 480 px WebP files (about 11 KB each),
+  load lazily in the product list and the cart (eagerly on the product page, where the picture is above the fold),
+  have fixed dimensions so the layout does not shift, and fall back to an initials tile if one fails to load. No image is fetched from another site.
+- **Tooling choices.** TypeScript 6.0 rather than 7 because `typescript-eslint` does not support 7 yet; Node 22.13 or
+  later because Vitest 5 and ESLint 10 require it.
 
 ## Limits
 
