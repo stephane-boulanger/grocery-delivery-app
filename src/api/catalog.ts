@@ -11,6 +11,11 @@ export interface CatalogApi {
   listCategories(): Promise<Category[]>;
   listProducts(filter?: ProductFilter): Promise<Product[]>;
   getProduct(id: string): Promise<Product | undefined>;
+  /**
+   * Calls `listener` with the products once the catalogue is loaded: straight away
+   * if it already is, otherwise on the first successful load (after any failures).
+   */
+  onLoaded(listener: (products: Product[]) => void): () => void;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -96,11 +101,18 @@ export function filterProducts(
  */
 export function createCatalogApi(load: () => Promise<unknown>): CatalogApi {
   let pending: Promise<Catalog> | null = null;
+  let loaded: Catalog | null = null;
+  const listeners = new Set<(products: Product[]) => void>();
 
   function getCatalog(): Promise<Catalog> {
     if (!pending) {
       pending = load()
         .then(parseCatalog)
+        .then((catalog) => {
+          loaded = catalog;
+          listeners.forEach((listener) => listener(catalog.products));
+          return catalog;
+        })
         .catch((error: unknown) => {
           pending = null;
           throw error instanceof CatalogError
@@ -120,6 +132,13 @@ export function createCatalogApi(load: () => Promise<unknown>): CatalogApi {
     },
     async getProduct(id) {
       return (await getCatalog()).products.find((product) => product.id === id);
+    },
+    onLoaded(listener) {
+      if (loaded) listener(loaded.products);
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
     },
   };
 }

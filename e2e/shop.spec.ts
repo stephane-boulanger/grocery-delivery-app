@@ -163,3 +163,31 @@ test("a search pasted in the URL is capped", async ({ page }) => {
   await page.goto(`/products?q=${"a".repeat(250)}`);
   await expect(page.getByRole("searchbox", { name: "Search products" })).toHaveValue("a".repeat(80));
 });
+
+for (const { id, saved, name, max } of [
+  { id: "aged-cheddar", saved: 3, name: "Aged cheddar", max: 3 },
+  { id: "sourdough-loaf", saved: 13, name: "Sourdough loaf", max: 10 },
+]) {
+  test(`after an outage on another page, an edited cart of ${name} is capped to ${max}`, async ({ page }) => {
+    await page.goto("/");
+    await page.evaluate(
+      ([productId, quantity]) =>
+        localStorage.setItem(
+          "corner-basket:cart",
+          JSON.stringify({ version: 1, lines: [{ productId, quantity }, { productId, quantity }] })
+        ),
+      [id, saved] as const
+    );
+    let blocked = true;
+    await page.route("**/catalog.json", (route) => (blocked ? route.abort() : route.continue()));
+    await page.goto("/cart");
+    await expect(page.getByText("We couldn't load your cart.")).toBeVisible();
+    await page.getByRole("navigation", { name: "Categories" }).getByRole("link", { name: "All products" }).click();
+    await expect(page.getByText("We couldn't load the products.")).toBeVisible();
+    blocked = false;
+    await page.getByRole("button", { name: "Try again" }).click();
+    await expect(page.getByRole("link", { name: `Cart, ${max} items` })).toBeVisible();
+    await page.getByRole("link", { name, exact: true }).click();
+    await expect(page.locator(".stepper output")).toHaveText(String(max));
+  });
+}

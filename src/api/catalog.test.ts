@@ -79,6 +79,24 @@ describe("createCatalogApi", () => {
     expect(load).toHaveBeenCalledTimes(2);
   });
 
+  it("notifies onLoaded listeners on the first success after a failure, and late listeners at once", async () => {
+    const load = vi.fn().mockRejectedValueOnce(new TypeError("offline")).mockResolvedValue(raw);
+    const api = createCatalogApi(load);
+    const early = vi.fn();
+    const stop = api.onLoaded(early);
+    await expect(api.listProducts()).rejects.toThrow();
+    expect(early).not.toHaveBeenCalled();
+    await api.listCategories();
+    expect(early).toHaveBeenCalledTimes(1);
+    expect(early.mock.calls[0]?.[0]).toHaveLength(2);
+    const late = vi.fn();
+    api.onLoaded(late);
+    expect(late).toHaveBeenCalledTimes(1);
+    stop();
+    await api.listProducts();
+    expect(early).toHaveBeenCalledTimes(1);
+  });
+
   it("reports invalid data as a catalog error", async () => {
     const api = createCatalogApi(() => Promise.resolve({ version: 1 }));
     await expect(api.listCategories()).rejects.toBeInstanceOf(CatalogError);
