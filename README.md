@@ -22,7 +22,8 @@ products are invented; the app calls no external service, needs no API key and c
 - Product page with stock information; out-of-stock products cannot be added.
 - Cart with − / + steppers capped by stock and by 10 per product, line totals, delivery fee (€2.99, free from €30)
   and a €10 minimum order; the cart is kept in `localStorage` and survives a reload.
-- Loading, empty, error (with *Try again*) and not-found states; unknown routes show a 404 page.
+- Loading, empty, error (with *Try again*, which reloads the page and the category list together) and not-found
+  states; unknown routes show a 404 page. The search is capped at 80 characters, including when it comes from the URL.
 
 ## Quick start
 
@@ -50,7 +51,9 @@ public/catalog.json ──fetch──▶ src/api/catalog.ts ──▶ pages (Pro
   JSON (`parseCatalog`), filters with a pure function (`filterProducts`), loads the catalogue once and forgets a
   failed load so *Try again* really retries.
 - **Cart logic** (`src/cart/cart.ts`) is a pure reducer; totals are computed in integer cents to avoid floating-point
-  errors. The saved cart is read defensively: a corrupt value or another schema version gives an empty cart.
+  errors. The saved cart is read defensively: a corrupt value or another schema version gives an empty cart,
+  duplicate lines are merged, and once the catalogue is loaded the cart drops removed products and is capped to the
+  current stock, so the header count and the cart page always agree.
 
 ## Tests
 
@@ -58,8 +61,8 @@ public/catalog.json ──fetch──▶ src/api/catalog.ts ──▶ pages (Pro
   totals and the saved-cart schema (`src/**/*.test.ts`).
 - **End-to-end tests** (Playwright, `npm run test:e2e`, desktop and mobile viewports): landing page to shop, category
   filter and accent-insensitive search, capped long search, full order with stock cap and minimum order, cart kept
-  after a reload, out-of-stock product, network error then retry, unknown product and page, keyboard-only add to cart
-  (`e2e/shop.spec.ts`). Run `npx playwright install chromium` once before the first run.
+  after a reload, edited or outdated saved cart, out-of-stock product, network error then retry (page and categories),
+  search capped from the URL, unknown product and page, keyboard-only add to cart (`e2e/shop.spec.ts`). Run `npx playwright install chromium` once before the first run.
 - **Continuous integration** (GitHub Actions, `.github/workflows/ci.yml`): lint, type check, unit tests, build and
   `npm audit` on Node 22 and 24, then the end-to-end tests.
 
