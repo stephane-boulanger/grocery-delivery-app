@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const productCount = (page: Page) => page.getByRole("listitem").filter({ has: page.getByRole("heading", { level: 3 }) });
+const productCount = (page: Page) => page.getByRole("listitem").filter({ has: page.getByRole("heading", { level: 2 }) });
 
 test("landing page leads to the shop", async ({ page }) => {
   await page.goto("/");
@@ -44,7 +44,7 @@ test("full order: product page, stock cap, minimum order, demo checkout", async 
   await expect(page.getByRole("heading", { name: "Aged cheddar" })).toBeVisible();
   await expect(page.getByText("Only 3 left")).toBeVisible();
 
-  await page.getByRole("button", { name: "Add Aged cheddar to cart" }).click();
+  await page.getByRole("button", { name: "Add to cart: Aged cheddar" }).click();
   const plus = page.getByRole("button", { name: "Add one Aged cheddar" });
   await plus.click();
   await plus.click();
@@ -71,7 +71,7 @@ test("full order: product page, stock cap, minimum order, demo checkout", async 
 
 test("the cart survives a reload and can be emptied", async ({ page }) => {
   await page.goto("/products?q=spaghetti");
-  await page.getByRole("button", { name: "Add Spaghetti to cart" }).click();
+  await page.getByRole("button", { name: "Add to cart: Spaghetti" }).click();
   await page.reload();
   await expect(page.getByRole("link", { name: "Cart, 1 item" })).toBeVisible();
   await page.getByRole("link", { name: "Cart, 1 item" }).click();
@@ -82,7 +82,7 @@ test("the cart survives a reload and can be emptied", async ({ page }) => {
 test("out-of-stock products cannot be added", async ({ page }) => {
   await page.goto("/products?q=spinach");
   await expect(page.getByText("Out of stock")).toBeVisible();
-  await expect(page.getByRole("button", { name: /Add Baby spinach/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Add to cart: Baby spinach/ })).toHaveCount(0);
 });
 
 test("a network error shows a retry that works", async ({ page }) => {
@@ -103,7 +103,7 @@ test("unknown product and unknown page", async ({ page }) => {
 
 test("the main flow works with the keyboard only", async ({ page }) => {
   await page.goto("/products?q=bananas");
-  const add = page.getByRole("button", { name: "Add Ripe bananas to cart" });
+  const add = page.getByRole("button", { name: "Add to cart: Ripe bananas" });
   for (let i = 0; i < 20 && !(await add.evaluate((el) => el === document.activeElement)); i += 1) {
     await page.keyboard.press("Tab");
   }

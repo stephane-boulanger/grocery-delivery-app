@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { catalogApi } from "../api/catalog";
 import { MINIMUM_ORDER_CENTS, summarizeCart, type CartSummary } from "../cart/cart";
@@ -28,7 +28,28 @@ export function CartPage() {
   const [placed, setPlaced] = useState<CartSummary | null>(null);
   const { attempt, retry } = useCatalogReload();
   const [state] = useAsync(() => catalogApi.listProducts(), `all-products#${attempt}`);
+  const listRef = useRef<HTMLUListElement>(null);
+  const browseRef = useRef<HTMLAnchorElement>(null);
+  const previousLineIds = useRef<string[] | null>(null);
+  const lineIds = cart.lines.map((line) => line.productId).join(",");
 
+  // When a line leaves the cart (Remove, or − down to zero) its buttons disappear with it.
+  // If focus went with them, hand it to the next line's Remove button, or to "Browse products" once empty.
+  useEffect(() => {
+    const before = previousLineIds.current;
+    const after = lineIds ? lineIds.split(",") : [];
+    previousLineIds.current = after;
+    if (!before || after.length >= before.length) return;
+    const active = document.activeElement;
+    if (active && active !== document.body) return;
+    const removedIndex = Math.max(0, before.findIndex((id) => !after.includes(id)));
+    const removeButtons = listRef.current?.querySelectorAll<HTMLButtonElement>(".cart-line-remove");
+    if (removeButtons && removeButtons.length > 0) {
+      removeButtons[Math.min(removedIndex, removeButtons.length - 1)]?.focus();
+    } else {
+      browseRef.current?.focus();
+    }
+  }, [lineIds]);
 
   if (placed) {
     return (
@@ -62,8 +83,8 @@ export function CartPage() {
     return (
       <section aria-labelledby="cart-heading">
         <h1 id="cart-heading">Your cart</h1>
-        <StatusMessage title="Your cart is empty.">
-          <Link to="/products">Browse products</Link>
+        <StatusMessage title="Your cart is empty." level={2}>
+          <Link ref={browseRef} to="/products">Browse products</Link>
         </StatusMessage>
       </section>
     );
@@ -72,7 +93,7 @@ export function CartPage() {
   return (
     <section aria-labelledby="cart-heading" className="cart">
       <h1 id="cart-heading">Your cart</h1>
-      <ul className="cart-lines">
+      <ul className="cart-lines" ref={listRef}>
         {summary.lines.map(({ product, lineTotalCents }) => (
           <li key={product.id} className="cart-line">
             <ProductImage name={product.name} categoryId={product.categoryId} size={64} />
@@ -86,7 +107,7 @@ export function CartPage() {
             <span className="cart-line-total">{formatPrice(lineTotalCents)}</span>
             <button
               type="button"
-              className="btn btn-link"
+              className="btn btn-link cart-line-remove"
               onClick={() => dispatch({ type: "remove", productId: product.id })}
               aria-label={`Remove ${product.name} from cart`}
             >

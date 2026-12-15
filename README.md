@@ -76,9 +76,57 @@ such as `/products/sourdough-loaf` is served by that page (with an HTTP 404 stat
 
 React 19, React Router 7, TypeScript (strict), Vite 8; Vitest, Playwright, ESLint. No other runtime dependency.
 
-## The 2022 starting point
+## Accessibility and design
 
-![Shop screen with the 2022 layout](docs/screenshot-2022-shop.png)
+- Everything works with the keyboard (skip link, visible focus ring, steppers and links in reading order); the
+  order confirmation moves focus to its heading, and result counts and status messages are announced.
+- When a click replaces or disables its own button (Add to cart, + at the limit, − down to zero, Remove), focus
+  moves to the control that takes its place, or to "Browse products" once the cart is empty. On small screens the
+  header stays on one row, so the tab order matches what is on screen.
+- `e2e/a11y.spec.ts` runs axe on 10 pages and states (including empty, error and 404) in light and dark themes:
+  0 violations for the WCAG 2.2 AA and best-practice rules.
+- Lighthouse 13.8.0 on the local production build (`npm run build && npm run preview`), mobile and desktop presets,
+  pages `/`, `/products` and `/products/aged-cheddar`: 100 in accessibility and 100 in best practices.
+- Dark mode follows the system setting; `prefers-reduced-motion` stops the loading animation; layouts checked at
+  375, 768 and 1440 px.
 
-The shop screen as the 2022 commits left it, captured after the first 2026 step had replaced the brand assets and
-translated the text; layout and features are unchanged.
+| Before: 2022 layout | After (2026) |
+|---|---|
+| ![Shop screen with the 2022 layout](docs/before/2022-shop.png) | ![Shop screen in 2026](docs/after/shop-1440.png) |
+
+The *before* screenshot is the shop screen as the 2022 commits left it, captured after the first 2026 step had
+replaced the brand assets and translated the text; layout and features are unchanged.
+
+| 375 px | 768 px | Dark theme |
+|---|---|---|
+| ![Shop at 375 px](docs/after/shop-375.png) | ![Shop at 768 px](docs/after/shop-768.png) | ![Shop in dark mode](docs/after/shop-1440-dark.png) |
+
+## Architecture and decisions
+
+- **No backend.** The catalogue is a static JSON file validated at load time. A server would add hosting and a
+  second deployment without showing anything the data layer does not already show; GitHub Pages is enough.
+- **One data-access module.** `src/api/catalog.ts` is the only place that knows the data source. Pages call
+  `catalogApi`; swapping the JSON file for an HTTP API would change this file only. `createCatalogApi` takes the
+  loader as a parameter, which is what makes it testable without network.
+- **No state library.** Server-like data goes through a small `useAsync` hook (loading, error, retry; a stale
+  response is ignored); the cart is a `useReducer` with a pure reducer shared through one context. Everything else
+  is local component state: the retry counter in `ShopLayout` and the order confirmation in `CartPage`.
+- **Money in integer cents.** Prices are stored and summed as integers and formatted only for display, so totals
+  never drift (`0.1 + 0.2` problems cannot happen).
+- **Rules live in the reducer, not in the buttons.** The stock and per-item caps are enforced by `cartReducer`, so
+  no UI path can exceed them; the buttons only reflect the limit.
+- **Filters in the URL.** Category and search are query parameters, so the back button, reload and shared links
+  all work, and the list needs no extra state.
+- **Defensive persistence.** The saved cart has a schema version; anything unreadable is dropped instead of
+  crashing the app, and quantities are re-capped against the current stock when totals are computed.
+- **Generated product tiles.** Initials on a category colour instead of photos: no third-party images, no licence
+  question, nothing to download.
+- **Tooling choices.** TypeScript 6.0 rather than 7 because `typescript-eslint` does not support 7 yet; Node 22 or
+  later because Vitest 5 requires it.
+
+## Limits
+
+- Demo only: no accounts, no payment, no real delivery, no address entry.
+- Stock is static: it does not decrease when an order is placed.
+- Deep links on GitHub Pages are served by a `404.html` copy of the app, so they come back with an HTTP 404 status
+  even though the page renders.

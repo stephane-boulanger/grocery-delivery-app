@@ -49,7 +49,7 @@ export function Products() {
         )}
       </p>
       {products.length === 0 ? (
-        <StatusMessage title="No products match your search.">
+        <StatusMessage title="No products match your search." level={2}>
           <Link to="/products">See all products</Link>
         </StatusMessage>
       ) : (

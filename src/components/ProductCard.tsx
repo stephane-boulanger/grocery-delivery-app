@@ -8,9 +8,9 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <li className="product-card">
       <ProductImage name={product.name} categoryId={product.categoryId} size={120} />
-      <h3 className="product-name">
+      <h2 className="product-name">
         <Link to={`/products/${product.id}`}>{product.name}</Link>
-      </h3>
+      </h2>
       <p className="product-meta">
         <span>{formatPrice(product.priceCents)}</span> · <span>{product.unit}</span>
       </p>

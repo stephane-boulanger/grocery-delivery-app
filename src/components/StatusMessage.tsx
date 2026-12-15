@@ -4,12 +4,15 @@ interface StatusMessageProps {
   title: string;
   children?: ReactNode;
   tone?: "neutral" | "error";
+  /** 1 when the message is the whole page, 2 when it sits under the page heading. */
+  level?: 1 | 2;
 }
 
-export function StatusMessage({ title, children, tone = "neutral" }: StatusMessageProps) {
+export function StatusMessage({ title, children, tone = "neutral", level = 1 }: StatusMessageProps) {
+  const Heading = level === 1 ? "h1" : "h2";
   return (
     <div className={`status status-${tone}`} role={tone === "error" ? "alert" : "status"}>
-      <p className="status-title">{title}</p>
+      <Heading className="status-title">{title}</Heading>
       {children}
     </div>
   );
