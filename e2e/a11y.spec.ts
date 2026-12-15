@@ -69,3 +69,49 @@ test("skip link moves focus to the main content", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(page.locator("main#main")).toBeFocused();
 });
+
+test("focus follows the control that replaces or disables the activated button", async ({ page }) => {
+  await page.goto("/products/aged-cheddar");
+  await page.getByRole("button", { name: "Add to cart: Aged cheddar" }).focus();
+  await page.keyboard.press("Enter");
+  const plus = page.getByRole("button", { name: "Add one Aged cheddar" });
+  const minus = page.getByRole("button", { name: "Remove one Aged cheddar" });
+  await expect(plus).toBeFocused();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Enter");
+  await expect(plus).toBeDisabled();
+  await expect(minus).toBeFocused();
+  for (let i = 0; i < 3; i += 1) await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "Add to cart: Aged cheddar" })).toBeFocused();
+});
+
+test("removing cart lines keeps focus on a usable control", async ({ page }) => {
+  await page.goto("/products?category=pantry");
+  await page.getByRole("button", { name: "Add to cart: Spaghetti" }).click();
+  await page.getByRole("button", { name: "Add to cart: Basmati rice" }).click();
+  await page.getByRole("link", { name: /^Cart/ }).click();
+  const firstRemove = page.getByRole("button", { name: / from cart$/ }).first();
+  const firstName = await firstRemove.getAttribute("aria-label");
+  await firstRemove.focus();
+  await page.keyboard.press("Enter");
+  const lastRemove = page.getByRole("button", { name: / from cart$/ });
+  await expect(lastRemove).toHaveCount(1);
+  expect(await lastRemove.getAttribute("aria-label")).not.toBe(firstName);
+  await expect(lastRemove).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("link", { name: "Browse products" })).toBeFocused();
+});
+
+test("on a small screen the header tab order matches its layout", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/products");
+  const logo = await page.getByRole("link", { name: "Corner Basket home" }).boundingBox();
+  const search = await page.getByRole("searchbox", { name: "Search products" }).boundingBox();
+  const cart = await page.getByRole("link", { name: /^Cart/ }).boundingBox();
+  if (!logo || !search || !cart) throw new Error("header controls not rendered");
+  // Same row, left to right: logo, search, cart (the DOM and tab order).
+  expect(Math.abs(search.y + search.height / 2 - (cart.y + cart.height / 2))).toBeLessThan(8);
+  expect(logo.x + logo.width).toBeLessThanOrEqual(search.x);
+  expect(search.x + search.width).toBeLessThanOrEqual(cart.x);
+  expect(cart.x + cart.width).toBeLessThanOrEqual(375);
+});

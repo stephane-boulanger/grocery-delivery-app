@@ -80,6 +80,9 @@ React 19, React Router 7, TypeScript (strict), Vite 8; Vitest, Playwright, ESLin
 
 - Everything works with the keyboard (skip link, visible focus ring, steppers and links in reading order); the
   order confirmation moves focus to its heading, and result counts and status messages are announced.
+- When a click replaces or disables its own button (Add to cart, + at the limit, − down to zero, Remove), focus
+  moves to the control that takes its place, or to "Browse products" once the cart is empty. On small screens the
+  header stays on one row, so the tab order matches what is on screen.
 - `e2e/a11y.spec.ts` runs axe on 10 pages and states (including empty, error and 404) in light and dark themes:
   0 violations for the WCAG 2.2 AA and best-practice rules.
 - Lighthouse 13.8.0 on the local production build (`npm run build && npm run preview`), mobile and desktop presets,
@@ -106,8 +109,8 @@ replaced the brand assets and translated the text; layout and features are uncha
   `catalogApi`; swapping the JSON file for an HTTP API would change this file only. `createCatalogApi` takes the
   loader as a parameter, which is what makes it testable without network.
 - **No state library.** Server-like data goes through a small `useAsync` hook (loading, error, retry; a stale
-  response is ignored); the cart is a `useReducer` with a pure reducer shared through one context. That is all the
-  state the app has.
+  response is ignored); the cart is a `useReducer` with a pure reducer shared through one context. Everything else
+  is local component state: the retry counter in `ShopLayout` and the order confirmation in `CartPage`.
 - **Money in integer cents.** Prices are stored and summed as integers and formatted only for display, so totals
   never drift (`0.1 + 0.2` problems cannot happen).
 - **Rules live in the reducer, not in the buttons.** The stock and per-item caps are enforced by `cartReducer`, so
