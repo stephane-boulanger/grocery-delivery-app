@@ -59,7 +59,7 @@ export function CartPage() {
     return (
       <section aria-labelledby="cart-heading">
         <h1 id="cart-heading">Your cart</h1>
-        <StatusMessage title="Your cart is empty.">
+        <StatusMessage title="Your cart is empty." level={2}>
           <Link to="/products">Browse products</Link>
         </StatusMessage>
       </section>

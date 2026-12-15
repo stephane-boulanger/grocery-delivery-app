@@ -8,7 +8,7 @@ export function Home() {
       <div className="home-top-section">
         <div className="home-top-text">
           <div className="home-logo">
-            <Logo inverted />
+            <Logo />
           </div>
           <h1 className="intro-section">
             Everyday groceries, delivered in minutes

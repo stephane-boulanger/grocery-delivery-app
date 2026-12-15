@@ -17,7 +17,7 @@ export function QuantityControl({ product }: { product: Product }) {
         type="button"
         className="btn btn-primary"
         onClick={() => dispatch({ type: "add", productId: product.id, stock: product.stock })}
-        aria-label={`Add ${product.name} to cart`}
+        aria-label={`Add to cart: ${product.name}`}
       >
         Add to cart
       </button>
