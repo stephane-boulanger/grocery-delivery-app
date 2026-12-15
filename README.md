@@ -11,6 +11,8 @@ products are invented; the app calls no external service, needs no API key and c
 
 **Live demo:** https://stephane-boulanger.github.io/grocery-delivery-app/
 
+![Landing page](docs/screenshot-home.png)
+
 ![Shop: category filter and quantity stepper](docs/screenshot-shop.png)
 
 ![Cart with totals, delivery fee and minimum order](docs/screenshot-cart.png)
