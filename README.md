@@ -1,36 +1,69 @@
 # Corner Basket — grocery delivery demo
 
-A small React app for a made-up grocery delivery service: a landing page and the first screen of a shop
-(header with search, delivery sidebar).
+A React and TypeScript storefront for a made-up grocery delivery service: browse a catalogue by category, search it,
+open a product, fill a cart with stock-aware quantities and place a demo order.
 
 **What this project is.** A training exercise from a web development bootcamp (August–September 2022), inspired by
-quick-commerce grocery apps. The 2022 commits are kept as they are. In 2026 it was picked up again to be finished:
-this first step (December 2026) moved it from Create React App to Vite, fixed the build and replaced every brand
-asset with original shapes and text. The shop itself (catalogue, search, cart) is not built yet.
-All neighbourhoods and products are invented; the app calls no external service and needs no API key.
+quick-commerce grocery apps. The 2022 commits are kept as they are; at that point the app had a landing page and the
+static frame of a shop screen. In December 2026 it was picked up again and finished: migration to Vite and TypeScript,
+every brand asset replaced with original shapes and text, and the whole shopping flow written. All neighbourhoods and
+products are invented; the app calls no external service, needs no API key and charges nothing.
 
-![Landing page](docs/screenshot-home.png)
+![Shop: category filter and quantity stepper](docs/screenshot-shop.png)
 
-![Shop screen, as left in 2022](docs/screenshot-products.png)
+![Cart with totals, delivery fee and minimum order](docs/screenshot-cart.png)
+
+## Features
+
+- Catalogue of 24 invented products in 6 categories, filtered by category in the sidebar and by a search in the
+  header that ignores case and accents; filters live in the URL, so a filtered list can be shared or reloaded.
+- Product page with stock information; out-of-stock products cannot be added.
+- Cart with − / + steppers capped by stock and by 10 per product, line totals, delivery fee (€2.99, free from €30)
+  and a €10 minimum order; the cart is kept in `localStorage` and survives a reload.
+- Loading, empty, error (with *Try again*, which reloads the page and the category list together) and not-found
+  states; unknown routes show a 404 page. The search is capped at 80 characters, including when it comes from the URL.
 
 ## Quick start
 
-Requires Node.js `^20.19.0 || >=22.12.0`.
+Requires Node.js `^22.12.0 || ^24.0.0 || >=26.0.0`.
 
 ```bash
 npm install
 npm start          # dev server on http://localhost:5173
-npm run build      # production build in dist/
+npm test           # unit tests (Vitest)
+npm run build      # type check, then production build in dist/
 ```
+
+## How it works
+
+```
+public/catalog.json ──fetch──▶ src/api/catalog.ts ──▶ pages (Products, ProductPage, CartPage)
+                               parseCatalog            │
+                               filterProducts          ▼
+                               createCatalogApi     src/cart/cart.ts  (pure reducer + summary in integer cents)
+                                                    src/cart/storage.ts (versioned localStorage schema)
+```
+
+- **Data access** (`src/api/catalog.ts`) is the only module that knows where the data comes from. It validates the
+  JSON (`parseCatalog`), filters with a pure function (`filterProducts`), loads the catalogue once and forgets a
+  failed load so *Try again* really retries.
+- **Cart logic** (`src/cart/cart.ts`) is a pure reducer; totals are computed in integer cents to avoid floating-point
+  errors. The saved cart is read defensively: a corrupt value or another schema version gives an empty cart,
+  duplicate lines are merged, and as soon as the catalogue loads (on any page, also after a failed attempt) the cart
+  drops removed products and is capped to the current stock, so every count and quantity stepper agrees with it.
+
+## Tests
+
+Unit tests cover catalogue validation, filtering, loading and retry, the cart reducer, the totals and the saved-cart
+schema (`src/**/*.test.ts`).
 
 ## Stack
 
-React 19, React Router 7, Vite 8. No other runtime dependency.
+React 19, React Router 7, TypeScript (strict), Vite 8, Vitest. No other runtime dependency.
 
-## Status
+## The 2022 starting point
 
-| Done | Not done yet |
-|---|---|
-| Landing page, shop header and sidebar (2022 layout) | Product catalogue and categories |
-| Vite build, `npm audit` clean | Search, cart, checkout summary |
-| Original logo and illustration (inline SVG) | Tests, CI, online demo |
+![Shop screen with the 2022 layout](docs/screenshot-2022-shop.png)
+
+The shop screen as the 2022 commits left it, captured after the first 2026 step had replaced the brand assets and
+translated the text; layout and features are unchanged.
