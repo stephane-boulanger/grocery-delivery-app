@@ -75,7 +75,7 @@ export function CartPage() {
       <ul className="cart-lines">
         {summary.lines.map(({ product, lineTotalCents }) => (
           <li key={product.id} className="cart-line">
-            <ProductImage name={product.name} categoryId={product.categoryId} size={64} />
+            <ProductImage productId={product.id} name={product.name} categoryId={product.categoryId} size={64} />
             <div className="cart-line-info">
               <Link to={`/products/${product.id}`}>{product.name}</Link>
               <span className="product-meta">

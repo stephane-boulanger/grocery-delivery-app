@@ -145,9 +145,18 @@ a {
   justify-content: center;
 }
 
-.basket-illustration {
-  width: min(100%, 360px);
+.hero-image {
+  width: min(100%, 520px);
   height: auto;
+  margin: 24px 0;
+  border-radius: 16px;
+}
+
+.product-image {
+  display: block;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #f4efe6;
 }
 
 .home-logo {

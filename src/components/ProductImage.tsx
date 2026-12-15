@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 const palette: Record<string, [string, string]> = {
   "fruit-veg": ["#e3f4e1", "#3f8f4b"],
   bakery: ["#f8ecd8", "#a86a2c"],
@@ -7,8 +9,36 @@ const palette: Record<string, [string, string]> = {
   household: ["#efeaf7", "#6a55a0"],
 };
 
-/** Generated tile: the demo uses no product photos. */
-export function ProductImage({ name, categoryId, size = 160 }: { name: string; categoryId: string; size?: number }) {
+interface ProductImageProps {
+  productId: string;
+  name: string;
+  categoryId: string;
+  size?: number;
+  /** Load straight away (above the fold) instead of lazily. */
+  eager?: boolean;
+}
+
+/** Product picture served from the app itself; falls back to an initials tile if it cannot load. */
+export function ProductImage({ productId, name, categoryId, size = 160, eager = false }: ProductImageProps) {
+  const [failed, setFailed] = useState(false);
+  if (!failed) {
+    return (
+      <img
+        className="product-image"
+        src={`${import.meta.env.BASE_URL}images/products/${productId}.webp`}
+        alt=""
+        width={size}
+        height={size}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        onError={() => setFailed(true)}
+      />
+    );
+  }
+  return <InitialsTile name={name} categoryId={categoryId} size={size} />;
+}
+
+function InitialsTile({ name, categoryId, size }: { name: string; categoryId: string; size: number }) {
   const [background, foreground] = palette[categoryId] ?? ["#eeeeee", "#555555"];
   const initials = name
     .split(/\s+/)

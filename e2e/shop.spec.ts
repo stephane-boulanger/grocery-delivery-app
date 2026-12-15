@@ -191,3 +191,14 @@ for (const { id, saved, name, max } of [
     await expect(page.locator(".stepper output")).toHaveText(String(max));
   });
 }
+
+test("product images load from the app and fall back to initials if one fails", async ({ page }) => {
+  await page.goto("/products?category=bakery");
+  const image = page.locator(".product-card img.product-image").first();
+  await expect(image).toBeVisible();
+  await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
+
+  await page.route("**/images/products/**", (route) => route.abort());
+  await page.goto("/products?category=dairy");
+  await expect(page.locator(".product-card svg.product-image")).toHaveCount(4);
+});

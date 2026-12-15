@@ -7,7 +7,7 @@ import { QuantityControl } from "./QuantityControl";
 export function ProductCard({ product }: { product: Product }) {
   return (
     <li className="product-card">
-      <ProductImage name={product.name} categoryId={product.categoryId} size={120} />
+      <ProductImage productId={product.id} name={product.name} categoryId={product.categoryId} size={120} />
       <h2 className="product-name">
         <Link to={`/products/${product.id}`}>{product.name}</Link>
       </h2>

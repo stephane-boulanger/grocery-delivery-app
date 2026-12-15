@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { BasketIllustration } from "../components/BasketIllustration";
 import { Logo } from "../components/Logo";
 
 export function Home() {
@@ -22,7 +21,14 @@ export function Home() {
           </Link>
         </div>
         <div className="home-top-images">
-          <BasketIllustration />
+          <img
+            className="hero-image"
+            src={`${import.meta.env.BASE_URL}images/hero.webp`}
+            alt="A paper grocery bag filled with fresh produce on a kitchen counter"
+            width={640}
+            height={480}
+            fetchPriority="high"
+          />
         </div>
       </div>
       <div className="home-bottom-section">
