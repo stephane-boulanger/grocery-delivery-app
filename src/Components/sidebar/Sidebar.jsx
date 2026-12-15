@@ -1,6 +1,11 @@
-import { HomeOutlined } from "@ant-design/icons";
 import React from "react";
 import "./sidebar.css";
+
+const HomeIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="currentColor" />
+  </svg>
+);
 
 const Sidebar = () => {
   return (
@@ -8,15 +13,15 @@ const Sidebar = () => {
       <div className="side-delivery">
         <div className="address-btn">
           <div className="time-delivery">12 mins</div>
-          <div className="address-delivery">Ajouter adresse</div>
+          <div className="address-delivery">Add address</div>
         </div>
       </div>
-      <div className="sidebar-menu">
+      <nav className="sidebar-menu" aria-label="Shop sections">
         <div className="navigation">
           <p>Navigation</p>
           <div>
             <p>
-              <HomeOutlined /> Accueil
+              <HomeIcon /> Home
             </p>
           </div>
         </div>
@@ -24,19 +29,16 @@ const Sidebar = () => {
           <p>Categories</p>
           <div>
             <p>
-              <HomeOutlined /> Spirits
+              <HomeIcon /> Drinks
             </p>
           </div>
         </div>
         <div className="sidebar-faq">
           <p>
-            <HomeOutlined /> FAQ
-          </p>
-          <p>
-            <HomeOutlined />
+            <HomeIcon /> FAQ
           </p>
         </div>
-      </div>
+      </nav>
     </aside>
   );
 };
