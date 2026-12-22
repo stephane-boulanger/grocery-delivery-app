@@ -35,7 +35,12 @@ export function Home() {
         <h2 className="text-map">Where we deliver</h2>
         <p className="img-map">Riverside, Hillcrest and Old Town</p>
         <p className="text-map">
-          Demo app: the neighbourhoods and products are fictional.
+          Demo app by{" "}
+          <a href="https://github.com/stephane-boulanger">Stéphane Boulanger</a>
+          : the neighbourhoods and products are fictional.{" "}
+          <a href="https://github.com/stephane-boulanger/grocery-delivery-app">
+            Source on GitHub
+          </a>
         </p>
       </div>
     </main>
