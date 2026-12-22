@@ -5,9 +5,9 @@ open a product, fill a cart with stock-aware quantities and place a demo order.
 
 **What this project is.** A project started in August 2022 as a web development bootcamp exercise, inspired by
 quick-commerce grocery apps. The 2022 commits are kept as they are; at that point the app had a landing page and the
-static frame of a shop screen. Since then: migration to Vite and TypeScript, every brand asset replaced with new
-images and text, and the whole shopping flow written. All neighbourhoods and
-products are fictional; the app calls no external service, needs no API key and charges nothing.
+static frame of a shop screen. Since then, it has moved to Vite and TypeScript, with new images and text and a complete
+shopping flow. All neighbourhoods and products are fictional; the app calls no external service, needs no API key and
+charges nothing.
 
 **Live demo:** https://stephane-boulanger.github.io/grocery-delivery-app/
 
@@ -96,8 +96,7 @@ React 19, React Router 7, TypeScript (strict), Vite 8; Vitest, Playwright, ESLin
 |---|---|
 | ![Shop screen with the 2022 layout](docs/before/2022-shop.png) | ![Shop screen now](docs/after/shop-1440.png) |
 
-The *before* screenshot is the shop screen as the 2022 commits left it, captured after the first step of the rework had
-replaced the brand assets and translated the text; layout and features are unchanged.
+The *before* screenshot shows the 2022 layout and features, with the new images and English text.
 
 | 375 px | 768 px | Dark theme |
 |---|---|---|
