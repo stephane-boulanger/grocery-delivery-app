@@ -35,7 +35,7 @@ export function Home() {
         <h2 className="text-map">Where we deliver</h2>
         <p className="img-map">Riverside, Hillcrest and Old Town</p>
         <p className="text-map">
-          Demo app: the neighbourhoods and products are made up.
+          Demo app: the neighbourhoods and products are fictional.
         </p>
       </div>
     </main>

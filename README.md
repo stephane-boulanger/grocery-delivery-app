@@ -1,13 +1,13 @@
 # Corner Basket — grocery delivery demo
 
-A React and TypeScript storefront for a made-up grocery delivery service: browse a catalogue by category, search it,
+A React and TypeScript storefront for a fictional grocery delivery service: browse a catalogue by category, search it,
 open a product, fill a cart with stock-aware quantities and place a demo order.
 
 **What this project is.** A project started in August 2022 as a web development bootcamp exercise, inspired by
 quick-commerce grocery apps. The 2022 commits are kept as they are; at that point the app had a landing page and the
 static frame of a shop screen. Since then: migration to Vite and TypeScript, every brand asset replaced with new
 images and text, and the whole shopping flow written. All neighbourhoods and
-products are invented; the app calls no external service, needs no API key and charges nothing.
+products are fictional; the app calls no external service, needs no API key and charges nothing.
 
 **Live demo:** https://stephane-boulanger.github.io/grocery-delivery-app/
 
@@ -19,7 +19,7 @@ products are invented; the app calls no external service, needs no API key and c
 
 ## Features
 
-- Catalogue of 24 invented products in 6 categories, filtered by category in the sidebar and by a search in the
+- Catalogue of 24 fictional products in 6 categories, filtered by category in the sidebar and by a search in the
   header that ignores case and accents; filters live in the URL, so a filtered list can be shared or reloaded.
 - Product page with stock information; out-of-stock products cannot be added.
 - Cart with − / + steppers capped by stock and by 10 per product, line totals, delivery fee (€2.99, free from €30)

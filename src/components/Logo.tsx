@@ -1,4 +1,4 @@
-/** Made-up brand mark; colours come from CSS so it follows light and dark themes. */
+/** Fictional brand mark; colours come from CSS so it follows light and dark themes. */
 export function Logo() {
   return (
     <span className="logo">
