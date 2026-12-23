@@ -1,10 +1,12 @@
 # Corner Basket — grocery delivery demo
 
+**A cart that never holds more than the shop has in stock, survives a reload and works with the keyboard alone.**
+
 A React and TypeScript storefront for a fictional grocery delivery service: browse a catalogue by category, search it,
 open a product, fill a cart with stock-aware quantities and place a demo order.
 
-**What this project is.** A project started in August 2022 as a web development bootcamp exercise, inspired by
-quick-commerce grocery apps. The 2022 commits are kept as they are; at that point the app had a landing page and the
+**What this project is.** I started it in August 2022, the year I took the full-stack bootcamp of Le Reacteur, while I was
+a project manager at SNCF Connect. It is inspired by quick-commerce grocery apps. The 2022 commits are kept as they are; at that point the app had a landing page and the
 static frame of a shop screen. Since then, it has moved to Vite and TypeScript, with new images and text and a complete
 shopping flow. All neighbourhoods and products are fictional; the app calls no external service, needs no API key and
 charges nothing.
