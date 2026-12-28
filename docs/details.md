@@ -2,6 +2,12 @@
 
 [Back to the README](../README.md)
 
+![Landing page](screenshot-home.png)
+
+![Shop: category filter and quantity stepper](screenshot-shop.png)
+
+![Cart with totals, delivery fee and minimum order](screenshot-cart.png)
+
 ## Features
 
 - Catalogue of 24 fictional products in 6 categories, filtered by category in the sidebar and by a search in the
