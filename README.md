@@ -51,3 +51,5 @@ npm run test:e2e   # browser tests; first run: npx playwright install chromium
 npm run lint
 npm run build      # type check, then production build in dist/
 ```
+
+Code: [MIT license](LICENSE).
