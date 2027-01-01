@@ -27,6 +27,8 @@ jobs:
           BASE_PATH: /${{ github.event.repository.name }}/
       # Deep links such as /products/sourdough-loaf: GitHub Pages serves 404.html, which boots the app.
       - run: cp dist/index.html dist/404.html
+      # The main page of the shop gets its own file, so that it answers 200 to search engines and link previews.
+      - run: mkdir dist/products && cp dist/index.html dist/products/index.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
